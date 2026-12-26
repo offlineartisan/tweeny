@@ -32,7 +32,7 @@ namespace tweeny::detail {
     template <typename T>
     static T run(const float position, T start, T end) {
       if (position == 0) return start;
-      return static_cast<T>((end - start) * powf(2, 10 * (position - 1)) + start);
+      return static_cast<T>((end - start) * std::exp2f(10.0f * (position - 1.0f)) + start);
     }
 
     template <typename T>
@@ -45,7 +45,7 @@ namespace tweeny::detail {
     template <typename T>
     static T run(const float position, T start, T end) {
       if (position == 1) return end;
-      return static_cast<T>((end - start) * (-powf(2, -10 * position) + 1) + start);
+      return static_cast<T>((end - start) * (-std::exp2f(-10.0f * position) + 1.0f) + start);
     }
 
     template <typename T>
@@ -61,10 +61,10 @@ namespace tweeny::detail {
       if (position == 1) return end;
       position *= 2;
       if (position < 1) {
-        return static_cast<T>((end - start) / 2 * powf(2, 10 * (position - 1)) + start);
+        return static_cast<T>((end - start) / 2 * std::exp2f(10.0f * (position - 1.0f)) + start);
       }
       --position;
-      return static_cast<T>((end - start) / 2 * (-powf(2, -10 * position) + 2) + start);
+      return static_cast<T>((end - start) / 2 * (-std::exp2f(-10.0f * position) + 2.0f) + start);
     }
 
     template <typename T>

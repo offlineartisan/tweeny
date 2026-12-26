@@ -40,7 +40,7 @@ namespace tweeny::detail {
       const float p = .3f;
       auto a = end - start;
       const float s = p / 4;
-      const float postFix = a * powf(2, 10 * (position -= 1));
+      const float postFix = a * std::exp2f(10.0f * (position -= 1));
       return static_cast<T>(-(postFix * sinf((position - s) * (2 * static_cast<float>(M_PI)) / p)) + start);
     }
 
@@ -58,7 +58,7 @@ namespace tweeny::detail {
       float p = .3f;
       auto a = end - start;
       float s = p / 4;
-      return static_cast<T>(a * powf(2, -10 * position) * sinf(
+      return static_cast<T>(a * std::exp2f(-10.0f * position) * sinf(
         (position - s) * (2 * static_cast<float>(M_PI)) / p
       ) + end);
     }
@@ -81,10 +81,10 @@ namespace tweeny::detail {
       float postFix;
 
       if (position < 1) {
-        postFix = a * powf(2, 10 * (position -= 1));
+        postFix = a * std::exp2f(10.0f * (position -= 1));
         return static_cast<T>(-0.5f * (postFix * sinf((position - s) * (2 * static_cast<float>(M_PI)) / p)) + start);
       }
-      postFix = a * powf(2, -10 * (position -= 1));
+      postFix = a * std::exp2f(-10.0f * (position -= 1));
       return static_cast<T>(postFix * sinf((position - s) * (2 * static_cast<float>(M_PI)) / p) * .5f + end);
     }
 
